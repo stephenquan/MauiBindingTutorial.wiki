@@ -62,7 +62,7 @@ public MainPage()
     InitializeComponent();
     collectionView.SetBinding(
         CollectionView.ItemsSourceProperty,
-        BindingBase.Create(static (MainPage ctx) => ctx.Primes, source: this));
+        BindingBase.Create(static (MainPage ctx) => ctx.Primes, BindingMode.OneWay, source: this));
 }
 ```
 
@@ -73,7 +73,6 @@ public MainPage()
 <summary><b>Q 6: How to move CollectionView Primes to the code-behind with CommunityToolkit.Maui BindableObject extensions?</summary>
 
 ```c#
-
 using CommunityToolkit.Maui.Markup;
 namespace MauiBindingTutorial;
 public partial class MainPage : ContentPage
@@ -90,6 +89,13 @@ public partial class MainPage : ContentPage
     }
 }
 ```
+
+These advantages were realized:
+ - 1. Bind has a shorter syntax than SetBinding
+ - 2. BindingMode.OneWay is the default
+ - 3. can drop the static keyword from the function delegate
+ - 4. can chain multiple Bind
+ - 5. elimination of the BindingBase.Create() call
 
 </details>
 
