@@ -92,3 +92,8 @@ public partial class MainPage : ContentPage
 ```
 
 </details>
+
+<details>
+<summary><b>Q 7: What are the potential problems with setting MainPage's BindingContext, and how would we work around it?</summary>
+It prevents somebody from subclassing and reusing the component.
+</details>
