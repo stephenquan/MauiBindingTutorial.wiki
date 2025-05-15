@@ -1,3 +1,12 @@
+Setup
+ - Clone the repo git@github.com:stephenquan/MauilBindingTutorial
+ - Build and run the application once and observe the following warnings/errors
+```
+1>F:\Maui\MauiBindingTutorial\MauiBindingTutorial\MainPage.xaml(9,49): XamlC warning XC0022: Binding could be compiled to improve runtime performance if x:DataType is specified. See https://learn.microsoft.com/dotnet/maui/fundamentals/data-binding/compiled-bindings for more information.
+1>F:\Maui\MauiBindingTutorial\MauiBindingTutorial\MainPage.xaml(12,28): XamlC warning XC0022: Binding could be compiled to improve runtime performance if x:DataType is specified. See https://learn.microsoft.com/dotnet/maui/fundamentals/data-binding/compiled-bindings for more information.
+1>F:\Maui\MauiBindingTutorial\MauiBindingTutorial\MainPage.xaml(17,16): XamlC warning XC0025: Binding was not compiled because it has an explicitly set Source property and compilation of bindings with Source is not enabled. Consider enabling this optimization by setting the <MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation> in your project file and make sure the correct x:DataType is specified for this binding. See https://learn.microsoft.com/dotnet/maui/fundamentals/data-binding/compiled-bindings for more information.
+```
+
 <details>
 <summary><b>Q 1: What's wrong with the MainPage constructor?</summary>
 
@@ -113,3 +122,6 @@ Notes:
 <summary><b>Q 7: What are the potential problems with setting MainPage's BindingContext, and how would we work around it?</summary>
 It prevents somebody from subclassing and reusing the component.
 </details>
+
+References:
+ - https://learn.microsoft.com/en-us/dotnet/maui/fundamentals/data-binding/compiled-bindings?view=net-maui-9.0
