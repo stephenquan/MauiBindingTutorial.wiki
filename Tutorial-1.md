@@ -5,6 +5,10 @@ BindingContext is set after InitializeComponent(), momentarily causing bindings 
  - move the BindingContext initialization to before the InitializeComponent, or
  - set BindingContext in XAML.
 
+The other issue is that BindingContext set at the root level with compiled bindings cannot be changed
+ - Consider making the class sealed
+ - Else consider setting BindingContext at a non root level
+
 </details>
 
 <details>
