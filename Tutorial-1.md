@@ -11,6 +11,7 @@ Setup
 1>F:\Maui\MauiBindingTutorial\MauiBindingTutorial\MainPage.xaml(17,16): XamlC warning XC0025: Binding was not compiled because it has an explicitly set Source property and compilation of bindings with Source is not enabled. Consider enabling this optimization by setting the <MauiEnableXamlCBindingWithSourceCompilation>true</MauiEnableXamlCBindingWithSourceCompilation> in your project file and make sure the correct x:DataType is specified for this binding. See https://learn.microsoft.com/dotnet/maui/fundamentals/data-binding/compiled-bindings for more information.
 ```
 
+Tutorial questions:
 
 <details>
 <summary><b>Q 1: What's wrong with the MainPage constructor?</summary>
