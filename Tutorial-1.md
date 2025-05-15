@@ -1,0 +1,94 @@
+<details>
+<summary><b>Q 1: What's wrong with the MainPage constructor?</summary>
+
+BindingContext is set after InitializeComponent(), momentarily causing bindings to see an uninitialized BindingContext. To resolve it, either:
+ - move the BindingContext initialization to before the InitializeComponent, or
+ - set BindingContext in XAML.
+
+</details>
+
+<details>
+<summary><b>Q 2: How to enable compiled-bindings in MainPage.xaml?</summary>
+
+Set x:DataType 3 times: (1) x:DataType="local:MainPage", (2) x:DataType="x:Int32", and (3) x:DataType=Entry
+
+```xaml
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MauiBindingTutorial.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MauiBindingTutorial"
+    x:Name="mainPage"
+    x:DataType="local:MainPage">
+    <VerticalStackLayout Padding="30" Spacing="25">
+        <CollectionView x:Name="collectionView" ItemsSource="{Binding Primes}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="x:Int32">
+                    <Label Text="{Binding .}" />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Entry x:Name="entry" />
+        <Label Text="{Binding Text.Length, x:DataType=Entry, Source={Reference entry}}" />
+    </VerticalStackLayout>
+</ContentPage>
+```
+
+</details>
+
+<details>
+<summary><b>Q 3: What is the impact of setting only one x:DataType in MainPage.xaml?</summary>
+
+The Label in the DataTemplate will appear empty because the {Binding .} is being compiled with the wrong type. To fix, the DataTemplate needs to have a x:DataType="x:Int32" set to override the top-level x:DataType="local:MainPage".
+
+</details>
+
+<details>
+<summary><b>Q 4: What is the other impact of settings only one x:DataType in MainPage.xaml with MauiEnableXamlCBindingWithSourceCompilation set to true in the csproj?</summary>
+
+To problem described in question 3 will now similarly impact question 4. The Binding to Source will break the character count at the bottom of the page, resulting in a blank character count. To fix, we need to have x:DataType=Entry to override the top-level x:DataType="local:MainPage"
+
+</details>
+
+<details>
+<summary><b>Q 5: How would move CollectionView Primes to the code-behind with .NET MAUI SetBinding?</summary>
+
+```c#
+namespace MauiBindingTutorial;
+public MainPage()
+{
+    BindingContext = this;
+    InitializeComponent();
+    collectionView.SetBinding(
+        CollectionView.ItemsSourceProperty,
+        BindingBase.Create(static (MainPage ctx) => ctx.Primes, source: this));
+}
+```
+
+</details>
+
+
+<details>
+<summary><b>Q 6: How to move CommunityToolkit.Markup Primes to the code-behind with CommunityToolkit.Maui BindableObject extensions?</summary>
+
+```c#
+
+using CommunityToolkit.Maui.Markup;
+namespace MauiBindingTutorial;
+public partial class MainPage : ContentPage
+{
+    public List<int> Primes { get; } = new List<int>() { 2, 3, 5, 7, 11, 13, 17, 19, 23, 29 };
+    public MainPage()
+    {
+        BindingContext = this;
+        InitializeComponent();
+        collectionView.Bind(
+            CollectionView.ItemsSourceProperty,
+            (MainPage ctx) => ctx.Primes,
+            source: this);
+    }
+}
+```
+
+</details>
