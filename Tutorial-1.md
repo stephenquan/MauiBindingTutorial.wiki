@@ -70,7 +70,7 @@ public MainPage()
 
 
 <details>
-<summary><b>Q 6: How to move CommunityToolkit.Markup Primes to the code-behind with CommunityToolkit.Maui BindableObject extensions?</summary>
+<summary><b>Q 6: How to move CollectionView Primes to the code-behind with CommunityToolkit.Maui BindableObject extensions?</summary>
 
 ```c#
 
