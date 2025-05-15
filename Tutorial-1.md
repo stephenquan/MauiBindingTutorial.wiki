@@ -52,7 +52,7 @@ To problem described in question 3 will now similarly impact question 4. The Bin
 </details>
 
 <details>
-<summary><b>Q 5: How would move CollectionView Primes to the code-behind with .NET MAUI SetBinding?</summary>
+<summary><b>Q 5: How to move CollectionView Primes to the code-behind with .NET MAUI SetBinding?</summary>
 
 ```c#
 namespace MauiBindingTutorial;
