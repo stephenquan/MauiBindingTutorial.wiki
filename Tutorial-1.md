@@ -69,8 +69,8 @@ public MainPage()
 Notes:
  - Syntax is more complex than SetBinding(CollectionView.ItemSourceProperty, nameof(Primes), source: this)
  - BindingBase.Create is tricky to get right
- - Functional default must be declared static despite the documentation not suggesting so
- - BindingMode is not defaulted to OneWay, but it should be
+   - Functional default must be declared static despite the documentation not suggesting so
+   - BindingMode is not defaulted to OneWay, but it should be
 
 </details>
 
@@ -96,12 +96,12 @@ public partial class MainPage : ContentPage
 }
 ```
 
-These advantages were realized:
- - 1. Bind has a shorter syntax than SetBinding
- - 2. BindingMode.OneWay is the default
- - 3. can drop the static keyword from the function delegate
- - 4. can chain multiple Bind
- - 5. elimination of the BindingBase.Create() call
+Notes:
+ - Bind has a shorter syntax than SetBinding
+ - BindingMode.OneWay is the default
+ - Can drop the static keyword from the function delegate
+ - Can chain multiple Bind
+ - Elimination of the BindingBase.Create() call
 
 </details>
 
