@@ -66,6 +66,12 @@ public MainPage()
 }
 ```
 
+Notes:
+ - Syntax is more complex than SetBinding(CollectionView.ItemSourceProperty, nameof(Primes), source: this)
+ - BindingBase.Create is tricky to get right
+ - Functional default must be declared static despite the documentation not suggesting so
+ - BindingMode is not defaulted to OneWay, but it should be
+
 </details>
 
 
