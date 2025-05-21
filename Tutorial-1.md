@@ -102,7 +102,7 @@ using CommunityToolkit.Maui.Markup;
 namespace MauiBindingTutorial;
 public partial class MainPage : ContentPage
 {
-    public List<int> Primes { get; } = new List<int>() { 2, 3, 5, 7, 11, 13, 17, 19, 23, 29 };
+    public List<int> Primes { get; } = [ 2, 3, 5, 7, 11, 13, 17, 19, 23, 29 ];
     public MainPage()
     {
         BindingContext = this;
@@ -114,6 +114,19 @@ public partial class MainPage : ContentPage
     }
 }
 ```
+Notes:
+ - Syntax is more complex than SetBinding(CollectionView.ItemSourceProperty, nameof(Primes), source: this)
+ - BindingBase.Create is tricky to get right
+   - Functional default must be declared static despite the documentation not suggesting so
+   - BindingMode is not defaulted to OneWay, but it should be
+</details>
+
+
+<details>
+<summary><b>Q 7: What are the potential problems with setting MainPage's BindingContext, and how would we work around it?</summary>
+It prevents somebody from subclassing and reusing the component.
+</details>
+
 
 <details>
 <summary><b>Q 8: How would we move the countLabel nested compiled-binding from XAML to a C#?
@@ -145,13 +158,6 @@ countLabel
 ```
 </details>
 
-Notes:
- - Syntax is more complex than SetBinding(CollectionView.ItemSourceProperty, nameof(Primes), source: this)
- - BindingBase.Create is tricky to get right
-   - Functional default must be declared static despite the documentation not suggesting so
-   - BindingMode is not defaulted to OneWay, but it should be
-
-</details>
 
 <details>
 <summary><b>Q 9: How would would we change the implementation from an incrementing character count to a decrementing available character count?
@@ -184,19 +190,6 @@ countLabel
 ```
 </details>
 
-Notes:
- - Bind has a shorter syntax than SetBinding
- - BindingMode.OneWay is the default
- - Can drop the static keyword from the function delegate
- - Can chain multiple Bind
- - Elimination of the BindingBase.Create() call
-
-</details>
-
-<details>
-<summary><b>Q 7: What are the potential problems with setting MainPage's BindingContext, and how would we work around it?</summary>
-It prevents somebody from subclassing and reusing the component.
-</details>
 
 References:
  - https://learn.microsoft.com/en-us/dotnet/maui/fundamentals/data-binding/compiled-bindings?view=net-maui-9.0
