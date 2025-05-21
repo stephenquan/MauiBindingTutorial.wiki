@@ -115,6 +115,75 @@ public partial class MainPage : ContentPage
 }
 ```
 
+<details>
+<summary><b>Q 8: How would we move the countLabel nested compiled-binding from XAML to a C#?
+
+Either,
+
+```c#
+countLabel.
+    SetBinding(Label.TextProperty,
+    BindingBase.Create(
+        static (Entry ctx) => ctx.Text.Length,
+        BindingMode.OneWay,
+        source: entry));
+```
+
+Or,
+
+```c#
+countLabel
+    .Bind(
+        Label.TextProperty,
+        static (Entry ctx) => ctx.Text.Length,
+        handlers:
+        [
+            (entry => entry, nameof(Entry.Text)),
+            (entry => entry.Text, nameof(Entry.Text.Length))
+        ],
+        source: entry);
+```
+</details>
+
+Notes:
+ - Syntax is more complex than SetBinding(CollectionView.ItemSourceProperty, nameof(Primes), source: this)
+ - BindingBase.Create is tricky to get right
+   - Functional default must be declared static despite the documentation not suggesting so
+   - BindingMode is not defaulted to OneWay, but it should be
+
+</details>
+
+<details>
+<summary><b>Q 9: How would would we change the implementation from an incrementing character count to a decrementing available character count?
+
+Either,
+
+```c#
+countLabel
+    .Bind(
+        Label.TextProperty,
+        static (Entry ctx) => ctx.Text.Length,
+        handlers:
+        [
+            (entry => entry, nameof(Entry.Text)),
+            (entry => entry.Text, nameof(Entry.Text.Length))
+        ],
+        source: entry,
+        convert: (int length) => 32 - length);
+```
+
+Or,
+
+```c#
+countLabel
+    .Bind(
+        Label.TextProperty,
+        binding1: BindingBase.Create(static (Entry ctx) => ctx.Text.Length, BindingMode.OneWay, source: entry),
+        binding2: BindingBase.Create(static (Entry ctx) => ctx.MaxLength, BindingMode.OneWay, source: entry),
+        convert: ((int length, int maxLength) values) => values.maxLength - values.length);
+```
+</details>
+
 Notes:
  - Bind has a shorter syntax than SetBinding
  - BindingMode.OneWay is the default
