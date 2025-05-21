@@ -129,7 +129,7 @@ It prevents somebody from subclassing and reusing the component.
 
 
 <details>
-<summary><b>Q 8: How would we move the countLabel nested compiled-binding from XAML to a C#?
+<summary><b>Q 8: How would we move the countLabel nested compiled-binding from XAML to a C#?</summary>
 
 Either,
 
@@ -160,7 +160,7 @@ countLabel
 
 
 <details>
-<summary><b>Q 9: How would would we change the implementation from an incrementing character count to a decrementing available character count?
+<summary><b>Q 9: How would would we change the implementation from an incrementing character count to a decrementing available character count?</summary>
 
 Either,
 
